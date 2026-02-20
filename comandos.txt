@@ -1,0 +1,40 @@
+CREATE USER backend_user WITH PASSWORD 'admin123';
+CREATE DATABASE restaurant_db OWNER backend_user;
+
+\c restaurant_db
+
+ALTER SCHEMA public OWNER TO backend_user;
+GRANT ALL ON SCHEMA public TO backend_user;
+GRANT CREATE ON SCHEMA public TO backend_user;
+
+ALTER DEFAULT PRIVILEGES FOR USER backend_user IN SCHEMA public
+GRANT ALL ON TABLES TO backend_user;
+
+ALTER DEFAULT PRIVILEGES FOR USER backend_user IN SCHEMA public
+GRANT ALL ON SEQUENCES TO backend_user;
+
+ALTER DEFAULT PRIVILEGES FOR USER backend_user IN SCHEMA public
+GRANT ALL ON FUNCTIONS TO backend_user;
+
+
+mkdir restaurant_api
+cd restaurant_api
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+
+
+npm create vite@latest restaurant-ui -- --template react-ts
+cd restaurant-ui
+npm install
+
+
+npx create-expo-app@latest restaurant-rn --template
+cd restaurant-rn
+npm install
+
+
+db.createUser({
+  user: "mongo_backend_user",
+  pwd: "exa_2026_ute",
+  roles: [{ role: "readWrite", db: "blog" }]
+});
